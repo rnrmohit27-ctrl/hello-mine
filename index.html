@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sanu ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffe0ec,#fbc2eb,#ffd6e7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #7c284b;
+}
+
+.page {
+  display: none;
+  width: 90%;
+  max-width: 520px;
+  padding: 35px 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.78);
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #c75a8050;
+  animation: appear 0.7s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: #e75480;
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+button {
+  background: #ed6392;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 5px;
+}
+
+button:hover {
+  background: #d83d75;
+  transform: scale(1.06);
+}
+
+.heart {
+  font-size: 55px;
+  margin-bottom: 15px;
+  animation: beat 1s infinite;
+}
+
+.small {
+  font-size: 14px;
+  color: #a64c70;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.ring {
+  font-size: 75px;
+  margin: 20px;
+}
+
+.final h1 {
+  font-size: 32px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">💗</div>
+  <h1>Heyyy Sanuu!</h1>
+  <p>
+    Hellooo my favourite person! 🥹❤️
+    <br><br>
+    I made this little website just for you.
+    It might be a simple website, but every little
+    word inside it comes straight from my heart.
+    <br><br>
+    So, are you ready for a little surprise?
+  </p>
+  <button onclick="nextPage(2)">Let's Go 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="heart">🌷</div>
+  <h1>My Favourite Person</h1>
+  <p>
+    Sanu, you are one of the sweetest parts of my life.
+    I don't know how to explain it, but talking to you
+    makes my day better.
+    <br><br>
+    Even the smallest moments become special when
+    they are with you. I may not be perfect, but
+    I promise to keep trying to make you smile.
+    <br><br>
+    You are my favourite notification and my
+    favourite reason to smile. ❤️
+  </p>
+  <button onclick="nextPage(3)">One More Thing 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="heart">🧸</div>
+  <h1>A Little Promise</h1>
+  <p>
+    I don't know what the future has planned for us,
+    but I hope we get to create lots of beautiful
+    memories together.
+    <br><br>
+    I want to see us growing, achieving our dreams,
+    laughing together and supporting each other.
+    <br><br>
+    And who knows? Maybe one day all these little
+    dreams will become our beautiful reality.
+    <br><br>
+    <b>But wait... I have one last question! 🥺</b>
+  </p>
+  <button onclick="nextPage(4)">
+    The Last Moment of Truth 💍
+  </button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page final" id="page4">
+  <div class="ring">💍</div>
+  <h1>One Question, Sanuu!</h1>
+  <p>
+    My Sanu, ❤️
+    <br><br>
+    I know we are still young and have a long way
+    to go. We have dreams to achieve and a future
+    to build.
+    <br><br>
+    But if life gives us the chance to stay together,
+    grow together and make our dreams come true...
+    <br><br>
+    <b>Will you marry me in the future, Sanu? 🥹❤️</b>
+  </p>
+
+  <button onclick="yesAnswer()">YES, MY LOVE! ❤️</button>
+  <button onclick="maybeAnswer()">Let's see in the future 🥺</button>
+
+  <p class="small" id="answer"></p>
+</div>
+
+<script>
+function nextPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number)
+    .classList.add('active');
+}
+
+function yesAnswer() {
+  document.getElementById('answer').innerHTML =
+  "Awww! 🥹❤️ Here's to a beautiful future together, Sanuu! 💍";
+  confettiHearts();
+}
+
+function maybeAnswer() {
+  document.getElementById('answer').innerHTML =
+  "That's okay, my love! Let's make beautiful memories and see what our future holds. ❤️";
+}
+
+function confettiHearts() {
+  for(let i = 0; i < 35; i++) {
+    let heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.style.position = 'fixed';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '-30px';
+    heart.style.fontSize = '25px';
+    heart.style.zIndex = '10';
+    heart.style.transition = 'transform 3s linear, opacity 3s';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.style.transform = 'translateY(110vh) rotate(360deg)';
+      heart.style.opacity = '0';
+    }, 50);
+
+    setTimeout(() => heart.remove(), 3200);
+  }
+}
+
+// Floating hearts
+setInterval(() => {
+  let heart = document.createElement('div');
+  heart.className = 'floating';
+  heart.innerHTML = ['❤️','💕','💗','🌸','💖'][
+    Math.floor(Math.random() * 5)
+  ];
+  heart.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}, 600);
+</script>
+
+</body>
+</html>
